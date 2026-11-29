@@ -11,7 +11,7 @@ COPY src ./src
 RUN mvn -B clean package
 
 # ---- Stage 2: slim runtime with the library jar + runnable examples ----
-FROM eclipse-temurin:25-jre-alpine@sha256:e1898fd6a11fc965a994d8ace186fd3585aeb636cf8f05f47a723fcfee0b0918
+FROM eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=build /build/target/notifications-lib-1.0.0.jar ./notifications-lib.jar

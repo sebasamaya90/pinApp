@@ -2,7 +2,7 @@
 # Refresh with: docker buildx imagetools inspect <image:tag>   (Dependabot also proposes updates)
 
 # ---- Stage 1: build + run unit tests (Java 25 / Maven) ----
-FROM maven:3.9.11-eclipse-temurin-25@sha256:407c4423cec0cf2981055bc2c6c0dc211d9605b6669279b95997f2d1c7e91e2c AS build
+FROM maven:3.10.2-eclipse-temurin-27@sha256:f290c21ed5f807f94c4d9cb4bfd7d73fa2be3b3905ee508130352935eea0e23f AS build
 WORKDIR /build
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
